@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Info</title>
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+    <div class="container my-5">
+        <h2 class="mb-3">Stock Info Finder</h2>
+        <div class="input-group mb-3">
+            <input type="text" class="form-control" id="ticker" placeholder="Enter Ticker Symbol" aria-label="Ticker Symbol">
+            <div class="input-group-append">
+                <button class="btn btn-primary" onclick="getStockInfo()">Fetch Info</button>
+                <button class="btn btn-warning" onclick="first_alg()">Run Algorithm</button>
+            </div>
+        </div>
+        <pre id="stockInfo" class="bg-white p-4 border rounded"></pre>
+    </div>
+
+    <script>
+        function getStockInfo() {
+            let ticker = document.getElementById("ticker").value;
+            fetch(`/stock?ticker=${ticker}`)
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("stockInfo").textContent = JSON.stringify(data, null, 2);
+            });
+        }
+    
+        function first_alg() {
+        let ticker = document.getElementById("ticker").value;
+        fetch(`/option?ticker=${ticker}`)
+        .then(response => response.json())
+        .then(data => {
+            // Displaying the decision received from the /option endpoint
+            document.getElementById("stockInfo").textContent = data.decision;
+        });
+        }
+    </script>
+
+</body>
+</html>
